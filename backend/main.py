@@ -8,15 +8,6 @@ from src.utils.settings import settings
 from src.utils.database import Base, engine
 from src.utils.limiter import limiter
 
-from src.cities.models import City
-from src.specializations.models import Specialization
-from src.hospitals.models import Hospital
-from src.doctors.models import Doctor
-from src.doctor_hospitals.models import DoctorHospital
-from src.patients.models import Patient
-from src.appointments.models import Appointment
-from src.reviews.models import Review
-
 from src.patients.router import patients_router
 from src.doctors.router import doctors_router
 from src.admin.router import admin_router
@@ -32,13 +23,6 @@ from src.assistant.router import assistant_router
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="MediConnect")
-
-# @app.exception_handler(Exception)
-# async def global_exception_handler(request: Request, exc: Exception):
-#     return JSONResponse(
-#         status_code=500,
-#         content={"detail": "An unexpected error occurred. Please try again later."},
-#     )
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
