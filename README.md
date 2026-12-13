@@ -5,7 +5,7 @@ An Assistant Based full-stack hospital and doctor appointment booking platform b
 ## Features
 
 ### Patient Portal
-- **AI Booking Assistant** — conversational Gemini-powered chatbot build using Langgraph multiagent concept, helps patients find the right doctor and book appointments through natural language
+- **AI Booking Assistant** — conversational Gemini-powered chatbot built with LangGraph multi-agent concepts, helping patients find the right doctor and book appointments using natural language
 - Search doctors by city and specialization across Pakistan
 - Browse hospitals and see doctors affiliated with each location
 - Book appointments (cash or online payment via Stripe)
@@ -32,6 +32,14 @@ An Assistant Based full-stack hospital and doctor appointment booking platform b
 - Mobile-responsive admin panel with hamburger navigation
 
 All three portals are strictly role-separated — a user logged into one cannot access the other two until they log out. Each portal has a context-aware footer tailored to its audience.
+
+### AI Assistant Architecture
+
+The assistant uses a supervisor to route requests to specialized agents for appointment booking, general responses, doctor search, and symptom guidance.
+
+![MediConnect AI assistant agent graph](Agent_Nodes.png)
+
+The graph is generated from [`backend/graphPrint.ipynb`](backend/graphPrint.ipynb).
 
 ## Tech Stack
 
